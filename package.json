@@ -1,0 +1,50 @@
+{
+  "name": "maero---sistema-de-gestión",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "pm2:start": "pm2 start ecosystem.config.cjs",
+    "pm2:stop": "pm2 stop ecosystem.config.cjs",
+    "pm2:restart": "pm2 restart ecosystem.config.cjs",
+    "pm2:reload": "pm2 reload ecosystem.config.cjs",
+    "pm2:delete": "pm2 delete ecosystem.config.cjs",
+    "pm2:logs": "pm2 logs",
+    "pm2:status": "pm2 status",
+    "pm2:monit": "pm2 monit",
+    "pm2:start:backend": "pm2 start server/server.js --name maero-backend --cwd ./server --env NODE_ENV=production --env PORT=5001 --env HOST=0.0.0.0 --env FRONTEND_URL=http://72.60.48.23:5173 --env MONGO_URI=mongodb://localhost:27017/maeroDB --env MONGODB_URI=mongodb://localhost:27017/maeroDB",
+    "pm2:start:frontend": "pm2 start npm --name maero-frontend --cwd ./ -- run dev --env NODE_ENV=production --env VITE_API_URL=http://72.60.48.23:5001/api --env VITE_WEBSOCKET_URL=ws://72.60.48.23:5001",
+    "pm2:start:both": "npm run pm2:start:backend && npm run pm2:start:frontend",
+    "pm2:stop:backend": "pm2 stop maero-backend",
+    "pm2:stop:frontend": "pm2 stop maero-frontend",
+    "pm2:stop:both": "pm2 stop maero-backend maero-frontend",
+    "pm2:restart:backend": "pm2 restart maero-backend",
+    "pm2:restart:frontend": "pm2 restart maero-frontend",
+    "pm2:restart:both": "pm2 restart maero-backend maero-frontend",
+    "pm2:delete:backend": "pm2 delete maero-backend",
+    "pm2:delete:frontend": "pm2 delete maero-frontend",
+    "pm2:delete:both": "pm2 delete maero-backend maero-frontend"
+  },
+  "dependencies": {
+    "20": "^1.0.0",
+    "@types/react-router-dom": "^5.3.3",
+    "@vitejs/plugin-react": "^5.0.1",
+    "idb": "^8.0.3",
+    "mongodb": "^6.18.0",
+    "plugin-react": "^0.0.1-security",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-router-dom": "^7.8.1",
+    "ws": "^8.18.3",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/xlsx": "^0.0.35",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
+  }
+}

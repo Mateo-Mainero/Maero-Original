@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAERO - Sistema de Gestión</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'base-100': '#F1F5F9', // Tailwind slate-100
+            'primary': '#991B1B',   // red-800 - Rich red for primary actions
+            'secondary': '#334155', // slate-700 - Dark gray for text/icons
+            'accent': '#78350F',    // amber-900 - Warm brown for accents
+            'success': '#16A34A',   // green-600
+            'danger': '#DC2626',    // red-600
+            'shadow-dark': '#d1d9e6',
+            'shadow-light': '#ffffff',
+          },
+          boxShadow: {
+            'neumorphic': '7px 7px 14px #d1d9e6, -7px -7px 14px #ffffff',
+            'neumorphic-inset': 'inset 7px 7px 14px #d1d9e6, inset -7px -7px 14px #ffffff',
+            'neumorphic-pressed': 'inset 5px 5px 10px #d1d9e6, inset -5px -5px 10px #ffffff'
+          }
+        }
+      }
+    }
+  </script>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.1.1/",
+    "react": "https://esm.sh/react@^19.1.1",
+    "react-dom/": "https://esm.sh/react-dom@^19.1.1/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-base-100">
+  <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
